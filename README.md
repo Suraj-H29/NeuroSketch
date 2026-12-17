@@ -38,3 +38,30 @@ handwritten digit dataset.
 ## Author
 
 Suraj Hooda
+
+## Dataset Exploration
+
+The MNIST dataset contains 60,000 training images
+and 10,000 testing images, each with a resolution
+of 28 × 28 grayscale pixels.
+
+Initial experiments explored:
+
+- NumPy arrays, dimensions and indexing
+- Image flattening and normalization
+- Grayscale image representation
+- Dataset visualization with Matplotlib
+
+![MNIST Dataset Preview](mnist_preview.png)
+
+Dataset source: MNIST, Yann LeCun and Corinna Cortes,
+downloaded through the TensorFlow dataset mirror.
+Dataset license: CC BY-SA 3.0.
+
+## Planned Interactive Features
+
+- Handwritten digit drawing canvas
+- Real-time digit classification
+- Neural network activation visualization
+- Prediction probabilities and alternative predictions
+- Pixel influence heatmaps
