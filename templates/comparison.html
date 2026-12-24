@@ -1,0 +1,22 @@
+{% for stage in stages %}
+<section class="card model" data-stage="{{ stage.key }}">
+  <div class="heading"><h2>{{ stage.name }}</h2><small>{{ stage.epochs }} epochs</small></div>
+  <div class="accuracy">Validation accuracy <b>{{ stage.validation }}</b></div>
+  <div class="result">
+    <strong class="winner">—</strong>
+    <div><b class="confidence">—</b><span>Model probability</span></div>
+  </div>
+  <ol class="distribution" start="0">
+    {% for label in labels %}
+    <li><span>{{ label }}</span><div><i></i></div><output>—</output></li>
+    {% endfor %}
+  </ol>
+  <h3>Hidden activations</h3>
+  <div class="units" data-count="{{ hidden_size }}" role="group" aria-label="{{ stage.name }} ReLU outputs"></div>
+  <div class="legend"><span class="active"></span><div>0<i class="scale"></i><span class="peak"></span></div></div>
+  <div class="gradient">
+    <canvas class="map" width="28" height="28" aria-label="{{ stage.name }} absolute score gradients"></canvas>
+    <div><h3>Pixel saliency</h3><p class="score"></p><div class="scale"></div><div class="ends"><span>0</span><span class="limit"></span></div></div>
+  </div>
+</section>
+{% endfor %}

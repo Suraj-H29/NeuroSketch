@@ -1,0 +1,37 @@
+{% macro icon(name, size=18) -%}
+<svg class="icon" aria-hidden="true" width="{{ size }}" height="{{ size }}"><use href="#icon-{{ name }}"/></svg>
+{%- endmacro %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="/static/theme.js"></script>
+  <title>{% block title %}Digit recognition{% endblock %} · NeuroSketch</title>
+  <link rel="icon" href="/static/mark.svg">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  {% include "icons.html" %}
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/static/mark.svg" width="35" height="35" alt="">NeuroSketch</a>
+      <nav aria-label="Main">
+        {% for route, symbol, label in [('playground', 'panels', 'Playground'), ('compare', 'network', 'Compare models'), ('report', 'chart', 'Model report')] %}
+        <a href="{{ '/compare' if route == 'compare' else url_for(route) }}" {% if ('compare' if comparing else request.endpoint) == route %}aria-current="page"{% endif %}>
+          {{ label }}
+        </a>
+        {% endfor %}
+      </nav>
+      <div class="status {{ 'offline' if error }}" id="status">{{ 'Unavailable' if error else 'Model ready' }}</div>
+      <button id="theme" aria-label="Dark mode" title="Switch theme">{{ icon('moon', 19) }}{{ icon('sun', 19) }}</button>
+      <a class="github" aria-label="NeuroSketch on GitHub" title="View source on GitHub" href="https://github.com/Suraj-H29/NeuroSketch" target="_blank" rel="noopener noreferrer">{{ icon('github', 22) }}</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="error" role="alert" {% if not error %}hidden{% endif %}>{{ error or '' }}</div>
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="wrap">{% if request.endpoint != "report" %}<span><a href="https://github.com/Suraj-H29/NeuroSketch">{{ icon("github",16) }} github.com/Suraj-H29/NeuroSketch</a></span>{% endif %}<span>{{ icon('cpu', 15) }} NumPy · Local CPU inference</span></footer>
+</body>
+</html>

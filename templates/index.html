@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="intro">
+    <div>
+      <h1>Digit recognition</h1>
+      <p>Draw a digit from 0 to 9 to explore the network in real time.</p>
+    </div>
+    <button id="example" class="action">{{ icon('shuffle') }}Try example</button>
+  </div>
+
+  <div class="dashboard {{ 'comparing' if comparing }}" data-compare-error="{{ comparison_error or '' }}">
+    <section class="card drawing">
+      <div class="heading">
+        <h2>{{ icon('pen') }}Drawing canvas</h2>
+        <button id="undo" aria-label="Undo last stroke" title="Undo (⌘Z)">{{ icon('undo') }}</button>
+        <button id="clear">{{ icon('trash', 16) }}Clear</button>
+      </div>
+      <div class="pad">
+        <canvas id="ink" width="{{ size }}" height="{{ size }}" aria-label="Draw a digit with your mouse, finger or stylus"></canvas>
+        <span id="sample" hidden>Example</span>
+        <span id="prompt" hidden>Draw here</span>
+        <i></i><i></i><i></i><i></i>
+      </div>
+      <label class="brush">Brush size
+        <input type="range" id="brush" min="8" max="44" step="2" value="24">
+        <output for="brush" id="width">24 px</output>
+      </label>
+    </section>
+
+    <section class="card network">
+      <div class="heading">
+        <h2>{{ icon('network', 20) }}Neural network</h2>
+        <button id="expand" title="Expand network" aria-label="Expand network">{{ icon('expand', 19) }}</button>
+      </div>
+      <div id="diagram">
+        <div class="layers">
+          <span>Input <b>784</b></span><span>Hidden <b>{{ hidden_size }}</b></span><span>Output <b>{{ labels|length }}</b></span>
+        </div>
+        <svg id="graph" role="group" aria-label="Network schematic. Tab between layers and use up and down arrows to inspect nodes."></svg>
+        <div id="inspection">{{ icon('info', 16) }}<span>Hover or tap a group to inspect</span></div>
+      </div>
+    </section>
+
+    <section class="card prediction primary">
+      <div class="heading"><h2>{{ icon('target', 20) }}Prediction</h2></div>
+      <div class="result" aria-live="polite" aria-atomic="true">
+        <strong id="winner" aria-label="Predicted digit">—</strong>
+        <div><b id="confidence">—</b><span>Model probability</span></div>
+      </div>
+      <h3>Class probabilities</h3>
+      <ol id="distribution" class="distribution" start="0">
+        {% for digit in labels %}
+        <li><span>{{ digit }}</span><div><i></i></div><output>—</output></li>
+        {% endfor %}
+      </ol>
+      <div class="alternatives"><span>Top alternatives</span><div id="runners">—</div></div>
+    </section>
+
+    <section class="card input detail">
+      <div class="heading"><h2>{{ icon('grid') }}Model input</h2><small>28 × 28</small></div>
+      <div class="split">
+        <canvas class="map" id="pixels" width="28" height="28" aria-label="Normalized grayscale input"></canvas>
+        <div>
+          <p>Cropped, centered and scaled to 784 pixels.</p>
+          <div class="scale"></div><div class="ends"><span>0</span><span>1</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card detail hidden">
+      <div class="heading"><h2>{{ icon('pulse', 21) }}Hidden activations</h2><small>ReLU</small></div>
+      <div id="units" class="units" data-count="{{ hidden_size }}" role="group" aria-label="All 128 ReLU outputs in row order"></div>
+      <div class="legend"><span id="active" class="active">— active</span><div>0 <i class="scale"></i><span id="peak" class="peak">Max</span></div></div>
+    </section>
+
+    <section class="card detail sensitivity">
+      <div class="heading"><h2>{{ icon('scan', 19) }}Pixel saliency</h2><small id="class">∇ input</small></div>
+      <div class="split">
+        <canvas class="map" id="saliency" width="28" height="28" aria-label="Absolute gradients of the predicted logit"></canvas>
+        <div>
+          <p>Brighter pixels show greater local sensitivity of the score. This alone cannot explain the decision.</p>
+          <div class="scale"></div><div class="ends"><span>Low</span><span>High</span></div>
+        </div>
+      </div>
+    </section>
+    {% include "comparison.html" %}
+  </div>
+
+  <p class="comparison-note" hidden>Validation accuracy covers 10,000 MNIST images. Model probability applies to this drawing.
+    All models share the same input and color scales. Saliency measures local sensitivity of each winning score to pixel changes.</p>
+  <dialog aria-labelledby="expanded-title">
+    <div class="heading">
+      <h2 id="expanded-title">{{ icon('network') }}Neural network</h2>
+      <button id="close" aria-label="Close">{{ icon('close', 22) }}</button>
+    </div>
+    <div id="large"></div>
+    <p>Each input node groups 49 consecutive input pixels. Each hidden node groups 8 ReLU units.
+      Brightness shows the peak pixel value or the group’s peak activation relative to the hidden layer maximum. The ten outputs show softmax probabilities.
+      Lines illustrate full connectivity, independent of weight magnitude.</p>
+  </dialog>
+  <script type="module" src="/static/app.js"></script>
+{% endblock %}

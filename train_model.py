@@ -154,5 +154,5 @@ axes[1].grid(alpha=0.3)
 fig.suptitle("NeuroSketch | First Training Experiment")
 
 plt.tight_layout()
-plt.savefig("training_results.png", dpi=200)
+plt.savefig("docs/experiments/improved-training-curves.png", dpi=200)
 plt.show()

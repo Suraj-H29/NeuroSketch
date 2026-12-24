@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Model report{% endblock %}
+{% block content %}
+  <div class="intro">
+    <div><h1>Model report</h1><p>Measured results from the 20-epoch MNIST experiment on an Intel MacBook Pro.</p></div>
+    <a class="action" href="/">{{ icon('pen') }}Draw a digit</a>
+  </div>
+  <section class="card report">
+    <div class="heading"><h2>{{ icon('cpu') }}Model &amp; training</h2><small>NumPy · CPU</small></div>
+    <dl>
+      {% for key, value in [
+        ('Test accuracy', '97.29%'), ('Validation accuracy', '96.90%'), ('Training time', '8.65 s'), ('Parameters', '101,770'),
+        ('Dense architecture', '784 → 128 → 10'), ('Training samples', '50,000'), ('Validation samples', '10,000'), ('Test samples', '10,000')
+      ] %}
+      <div><dt>{{ key }}</dt><dd>{{ value }}</dd></div>
+      {% endfor %}
+    </dl>
+    <p>28 × 28 grayscale input · ReLU hidden layer · Softmax output · Cross-entropy loss · Batch size 128 · Learning rate 0.1</p>
+  </section>
+  <section class="card stages">
+    <div class="heading"><h2>{{ icon('chart') }}Validation accuracy</h2><small>10,000 images</small></div>
+    {% for stage in stages %}
+    <div class="stage"><span>{{ stage.name }} · {{ stage.epochs }} epochs</span><div><i style="width:{{ stage.validation }}"></i></div><b>{{ stage.validation }}</b></div>
+    {% endfor %}
+  </section>
+  <div class="plots">
+    {% for name, title, description in [
+      ('training_results.png', 'Training curves', 'Training and validation loss and validation accuracy by epoch'),
+      ('prediction_results.png', 'Test predictions', 'Six correctly and six incorrectly classified MNIST test examples')
+    ] %}
+    <section class="card">
+      <div class="heading"><h2>{{ icon('chart') }}{{ title }}</h2><a href="/plots/{{ name }}" target="_blank" aria-label="Open full-size {{ title }}" rel="noopener">{{ icon('expand') }}</a></div>
+      <a href="/plots/{{ name }}" target="_blank" rel="noopener"><img src="/plots/{{ name }}" alt="{{ description }}"></a>
+    </section>
+    {% endfor %}
+  </div>
+  <p class="note">Accuracy was measured on MNIST. Freehand drawings can differ from these examples, and even a confident prediction can be wrong.</p>
+  <div class="source">
+    <div class="brand"><img src="/static/mark.svg" width="39" height="39" alt="">NeuroSketch</div>
+    <a href="https://github.com/Suraj-H29/NeuroSketch" target="_blank" rel="noopener">{{ icon('github',19) }} github.com/Suraj-H29/NeuroSketch</a>
+  </div>
+{% endblock %}

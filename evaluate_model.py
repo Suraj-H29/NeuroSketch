@@ -78,5 +78,5 @@ fig.suptitle(
     fontweight="bold"
 )
 
-fig.savefig("prediction_results.png", dpi=200)
+fig.savefig("docs/experiments/improved-test-predictions.png", dpi=200)
 plt.show()

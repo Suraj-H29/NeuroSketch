@@ -1,12 +1,42 @@
-# Python virtual environment
+# Local environments and settings
 .venv/
-
-# Python generated files
-__pycache__/
-*.pyc
-
-# macOS system files
+venv/
+env/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.credentials
 .DS_Store
+.idea/
+.vscode/
 
-# Downloaded datasets
-data/
+# Python caches and build outputs
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Ship only the two verified MNIST checkpoints.
+*.npz
+*.npy
+*.idx*-ubyte*
+/data/*
+!/data/baseline_weights.npz
+!/data/neurosketch_weights.npz
+
+# Browser video masters, logs and local exports
+/artifacts/
+*.webm
+*.mp4
+*.log

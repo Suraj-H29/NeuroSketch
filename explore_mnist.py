@@ -43,7 +43,7 @@ fig.suptitle(
 plt.tight_layout(rect=[0, 0, 1, 0.95], h_pad=2.0)
 
 # Save visualization
-plt.savefig("mnist_preview.png", dpi=200)
+plt.savefig("docs/experiments/mnist-sample-grid.png", dpi=200)
 
 # Display visualization
 plt.show()
